@@ -11,6 +11,7 @@ class WeatherService {
       Response response =
           await dio.get('$baseUrl/forecast.json?key=$apiKey&q=$city&aqi=no');
       WeatherModel weatherModel = WeatherModel.fromJson(response.data);
+      print(weatherModel);
       return weatherModel;
     } on DioException catch (e) {
         final String errorMsg= e.response?.data['error']['message']??'Oops there is an error';

@@ -1,4 +1,7 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:weather_app/models/weather_model.dart';
+import 'package:weather_app/services/weather_service.dart';
 
 class SearchView extends StatelessWidget {
   const SearchView({Key? key}) : super(key: key);
@@ -11,7 +14,10 @@ class SearchView extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: TextField(
-            onSubmitted: (value) => print(value),
+            onSubmitted: (value) async{
+              WeatherModel weatherModel = await WeatherService(dio: Dio()).getWeather(value);
+              Navigator.pop(context);
+            },
             
             decoration: const InputDecoration(
               
