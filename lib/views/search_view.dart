@@ -1,7 +1,6 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:weather_app/models/weather_model.dart';
-import 'package:weather_app/services/weather_service.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:weather_app/cubits/get_weather_cubit/getWeather_cubit.dart';
 
 class SearchView extends StatelessWidget {
   const SearchView({Key? key}) : super(key: key);
@@ -14,35 +13,28 @@ class SearchView extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: TextField(
-            onSubmitted: (value) async{
-              WeatherModel weatherModel = await WeatherService(dio: Dio()).getWeather(value);
+            onSubmitted: (value) async {
+              await BlocProvider.of<GetWeatherCubit>(context)
+                  .getWeather(cityName: value);
               Navigator.pop(context);
             },
-            
             decoration: const InputDecoration(
-              
-              contentPadding: EdgeInsets.symmetric(vertical: 32, horizontal: 16),
+              contentPadding:
+                  EdgeInsets.symmetric(vertical: 32, horizontal: 16),
               suffixIcon: Icon(Icons.search),
               suffixIconColor: Colors.green,
               hintText: 'Enter a city name',
               labelText: 'Search',
               border: OutlineInputBorder(
-               // borderRadius: BorderRadius.circular(16),
-                borderSide: BorderSide(color: Colors.green)
-              ), 
+                  borderSide: BorderSide(color: Colors.green)),
               enabledBorder: OutlineInputBorder(
-                //borderRadius: BorderRadius.circular(16),
-                borderSide: BorderSide(color: Colors.blue)
-              ),
+                  borderSide: BorderSide(color: Colors.blue)),
               focusedBorder: OutlineInputBorder(
-                //borderRadius: BorderRadius.circular(16),
-                borderSide: BorderSide(color: Colors.green)
-              ), 
-            ),          
+                  borderSide: BorderSide(color: Colors.green)),
+            ),
           ),
         ),
       ),
     );
-    
   }
 }
