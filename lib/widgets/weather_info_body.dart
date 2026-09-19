@@ -23,7 +23,7 @@ class WeatherInfoBody extends StatelessWidget {
             ),
           ),
           Text(
-            'Updated at: ${stringToDateTime(weatherModel.date)}',
+            'Updated at: ${stringToDateTime(weatherModel.date).hour}:${stringToDateTime(weatherModel.date).minute}',
             style: const TextStyle(
               fontSize: 24,
             ),
