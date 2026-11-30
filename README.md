@@ -8,7 +8,7 @@ A Flutter app that shows the weather for a city the user searches for.
 - Empty state when no city has been searched yet
 
 ## Tech stack
-Flutter, Dart, Cubit, Dio, [weather API name]
+Flutter, Dart, Cubit (flutter_bloc), Dio, WeatherAPI.com
 
 ## Project structure
 lib/cubits, lib/models, lib/services, lib/views, lib/widgets
@@ -19,4 +19,4 @@ cd Weather_App
 flutter pub get
 flutter run
 
-You need your own API key from [weather API provider]. Never commit a real key.
+Get a free API key from weatherapi.com and add it in lib/services/weather_service.dart. Never commit a real key.
