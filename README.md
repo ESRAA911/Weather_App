@@ -1,16 +1,22 @@
-# weather_app
+# 🌦 Weather App
 
-A new Flutter project.
+A Flutter app that shows the weather for a city the user searches for.
 
-## Getting Started
+## Features
+- Search for a city
+- Shows current weather info for the result
+- Empty state when no city has been searched yet
 
-This project is a starting point for a Flutter application.
+## Tech stack
+Flutter, Dart, Cubit, Dio, [weather API name]
 
-A few resources to get you started if this is your first Flutter project:
+## Project structure
+lib/cubits, lib/models, lib/services, lib/views, lib/widgets
 
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
+## Run locally
+git clone https://github.com/ESRAA911/Weather_App.git
+cd Weather_App
+flutter pub get
+flutter run
 
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+You need your own API key from [weather API provider]. Never commit a real key.
